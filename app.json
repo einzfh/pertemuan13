@@ -1,29 +1,57 @@
 {
   "expo": {
     "name": "CheckInApp",
-    "slug": "CheckInApp",
+    "slug": "checkin-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Izinkan aplikasi mengakses kamera untuk mengambil foto check-in.",
+        "NSPhotoLibraryUsageDescription": "Izinkan aplikasi mengakses galeri untuk memilih foto check-in.",
+        "NSLocationWhenInUseUsageDescription": "Izinkan aplikasi merekam koordinat lokasi check-in kamu."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Izinkan aplikasi merekam koordinat lokasi check-in kamu."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Izinkan aplikasi mengakses galeri untuk memilih foto check-in.",
+          "cameraPermission": "Izinkan aplikasi mengakses kamera untuk mengambil foto check-in."
+        }
+      ]
+    ]
   }
 }
